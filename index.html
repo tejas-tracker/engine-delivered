@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GE404 Engine Tracker | HAL India</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Inter:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #00d2ff;
+            --bg: #0a0e14;
+            --text: #ffffff;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+        .container {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 3rem;
+            border-radius: 20px;
+            background: linear-gradient(145deg, #11171f, #080b0f);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+        h2 {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+        #counter {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12rem;
+            font-weight: 900;
+            margin: 0;
+            background: linear-gradient(to bottom, #fff, #666);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 210, 255, 0.3);
+        }
+        .status-text {
+            font-size: 1.5rem;
+            font-weight: 300;
+            opacity: 0.8;
+            margin-top: -10px;
+        }
+        .sub-stats {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: space-around;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+        }
+        .stat-box { font-size: 0.9rem; }
+        .stat-val { color: var(--accent); font-weight: bold; display: block; font-size: 1.2rem; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>GE F404-IN20 Deliveries</h2>
+        <h1 id="counter">0</h1>
+        <p class="status-text">Engines Delivered to HAL</p>
+
+        <div class="sub-stats">
+            <div class="stat-box">
+                <span class="stat-val">5</span>
+                Jets Ready
+            </div>
+            <div class="stat-box">
+                <span class="stat-val">9</span>
+                Awaiting Engines
+            </div>
+            <div class="stat-box">
+                <span class="stat-val">2021-2026</span>
+                Contract Period
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+    <script>
+        const targetNumber = 6; // Current delivery count as of Feb 2026
+        const counterEl = document.getElementById('counter');
+
+        // Number Roll-up Animation
+        let current = 0;
+        const duration = 2000; // 2 seconds
+        const stepTime = Math.abs(Math.floor(duration / targetNumber));
+
+        const timer = setInterval(() => {
+            current++;
+            counterEl.innerText = current;
+            if (current == targetNumber) {
+                clearInterval(timer);
+                celebrate();
+            }
+        }, stepTime);
+
+        // Celebration Animation Function
+        function celebrate() {
+            var duration = 5 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+              return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+              var timeLeft = animationEnd - Date.now();
+
+              if (timeLeft <= 0) {
+                return clearInterval(interval);
+              }
+
+              var particleCount = 50 * (timeLeft / duration);
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+    </script>
+</body>
+</html>
